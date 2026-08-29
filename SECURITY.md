@@ -2,7 +2,7 @@
 
 ## Reporting Vulnerabilities
 
-Report security issues to `security@nftflicks.com` (or the email listed in NOTICE). We aim to respond within 72 hours and coordinate disclosure.
+Report security issues to `legal@nftflicks.com` (per [security.txt](https://nftflicks.com/.well-known/security.txt)). We aim to respond within 72 hours and coordinate disclosure.
 
 ## Security Review Summary (August 2026)
 
@@ -34,7 +34,7 @@ This repository was reviewed for:
 | No certificate pinning | Low | System CA trust is standard for WebView apps; pinning adds maintenance cost vs. marginal MITM benefit |
 | Unsigned Windows EXE | Medium | Mitigated by SignPath code signing workflow; unsigned builds show Windows SmartScreen warning |
 | Custom scheme hijacking (`nftflicks://oauth`) | Low | URL validation prevents loading arbitrary content; standard OAuth return pattern |
-| Localhost HTTP probe (Electron) | Info | Intentional for local dev server; restricted to port 8095 only |
+| Localhost HTTP (Electron dev mode) | Info | Disabled in packaged builds; dev-only for local testing |
 
 ### Git History
 
@@ -62,7 +62,12 @@ These scripts **generate** random passwords at runtime and **do not contain comm
 
 ## Dependency Updates
 
-Run periodically:
+Dependabot is configured (`.github/dependabot.yml`) to open weekly PRs for:
+- GitHub Actions workflows
+- Gradle dependencies (Android)
+- npm dependencies (Electron)
+
+Manual checks:
 ```bash
 # Android
 cd android-app && ./gradlew dependencyUpdates

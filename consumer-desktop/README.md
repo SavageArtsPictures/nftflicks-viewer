@@ -5,20 +5,21 @@ Consumer Electron shell for the public NFT Flicks site (watch, buy, marketplace)
 ## Build
 
 ```powershell
-cd "C:\Users\User\Desktop\Cursor\nft flicks beta\consumer-desktop"
+cd consumer-desktop
 npm install
 npm run dist
 ```
 
-Output: `consumer-desktop\dist\NFTFlicks.exe`
+Output: `consumer-desktop/dist-build/NFTFlicks.exe`
 
-Public download path (site): `Website\nftflickbeta\downloads\NFTFlicks.exe`  
-Also synced into `server\data\apps\` and the AFM USB pack `Desktop\NFT Flicks\` by:
+## Security
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\tools\package-all-clients.ps1"
-```
+- **Packaged builds** (EXE) connect only to production `https://nftflicks.com`.
+- **Dev mode** (`npm start`) can probe localhost:8095 for a local dev server.
+- Navigation is restricted to an allowlist of production hosts (see `shared/electron-shell-hosts.js`).
+- DevTools are disabled in packaged builds.
+- Sandbox and context isolation are enabled.
 
-(from the `nft flicks beta` repo root)
+## Code Signing
 
-Loads `http://127.0.0.1:8095/index.html` when the local API is up, otherwise the remote public host. Does **not** open staff portals.
+Windows EXE is signed in CI via SignPath. See `.github/workflows/release.yml` and `docs/SIGNPATH-APPLICATION.md`.
