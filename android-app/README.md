@@ -10,7 +10,9 @@ Quick path to a Play upload:
 
 ```bat
 cd android-app
-powershell -File tools\create-upload-keystore.ps1
+# Generate upload keystore (run once, back up offline):
+keytool -genkeypair -v -keystore nftflicks-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias nftflicks
+# Create keystore.properties from keystore.properties.example, then:
 gradlew.bat bundleRelease
 ```
 
@@ -18,8 +20,8 @@ Upload `app\build\outputs\bundle\release\app-release.aab` to Play Console.
 
 Privacy / deletion URLs (required by Play):
 
-- `https://YOUR_HOST/privacy.html`
-- `https://YOUR_HOST/delete-account.html`
+- `https://nftflicks.com/privacy.html`
+- `https://nftflicks.com/delete-account.html`
 
 ## Security
 
@@ -41,7 +43,7 @@ cd android-app
 gradlew.bat assembleRelease
 ```
 
-Requires `keystore.properties` (from the script above). For **local-only** testing without a keystore:
+Requires `keystore.properties` (see `keystore.properties.example`). For **local-only** testing without a keystore:
 
 ```bat
 gradlew.bat assembleRelease -PUSE_DEBUG_SIGNING=true

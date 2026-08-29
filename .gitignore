@@ -1,17 +1,48 @@
-# NFT Flicks public viewer — build artifacts only (SignPath-signed releases)
+# NFT Flicks public viewer — build artifacts and secrets
 
+# Dependencies
 node_modules/
 .gradle/
+
+# Build outputs
 **/build/
 **/dist/
+**/dist-build/
 **/out/
 *.apk
 *.exe
 *.aab
-.DS_Store
-Thumbs.db
-*.log
+*.dmg
+*.AppImage
+
+# Secrets and signing (NEVER commit these)
 .env
 .env.*
-tools/secrets/
+*.env
 signing.env
+tools/secrets/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+local.properties
+
+# IDE and editor
+.idea/
+*.iml
+.vscode/
+*.sublime-*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+# Test and coverage
+coverage/
+*.lcov
+.nyc_output/

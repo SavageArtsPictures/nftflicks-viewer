@@ -4,11 +4,15 @@ const { app, BrowserWindow, Menu, shell, ipcMain, net } = require("electron");
 const path = require("path");
 const shellHosts = require("../shared/electron-shell-hosts");
 
+// Local dev server (HTTP allowed only in dev mode, never in packaged builds).
 const LOCAL_ORIGIN = "http://127.0.0.1:8095";
 const REMOTE_ORIGIN = "https://nftflicks.com";
 const SITE_HOST = "nftflicks.com";
 
 const SHELL_UA_SUFFIX = " NFTFlicksShell/1.0";
+
+// Localhost HTTP probe is disabled in packaged builds for security.
+const ALLOW_LOCALHOST = !app.isPackaged;
 
 let mainWindow = null;
 let currentMode = "offline"; // local | remote | offline
@@ -22,7 +26,7 @@ function openExternalSafe(urlString) {
 }
 
 function isAllowedNavigation(urlString) {
-  return shellHosts.isAllowedNavigation(urlString);
+  return shellHosts.isAllowedNavigation(urlString, { allowLocalhost: ALLOW_LOCALHOST });
 }
 
 function applyShellUserAgent(session) {
@@ -61,7 +65,9 @@ function probe(url, timeoutMs = 2500) {
 }
 
 async function resolveTarget() {
-  if (await probe(`${LOCAL_ORIGIN}/healthz`)) {
+  // Localhost HTTP probe is disabled in packaged builds for security.
+  // Packaged EXE always connects to production HTTPS only.
+  if (ALLOW_LOCALHOST && (await probe(`${LOCAL_ORIGIN}/healthz`))) {
     return { mode: "local", url: siteUrl(LOCAL_ORIGIN) };
   }
   if (await probe(siteUrl(REMOTE_ORIGIN))) {
@@ -132,7 +138,7 @@ function createWindow() {
       label: "NFT Flicks",
       submenu: [
         {
-          label: "Reconnect (prefer local)",
+          label: ALLOW_LOCALHOST ? "Reconnect (prefer local)" : "Reconnect",
           accelerator: "CmdOrCtrl+R",
           click: () => loadSite(),
         },

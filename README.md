@@ -2,6 +2,13 @@
 
 Public **Android APK** and **Windows portable EXE** for watching NFT Flicks films. Backend, payments, admin, and studio tools remain proprietary and are not in this repository.
 
+## Security
+
+See [SECURITY.md](SECURITY.md) for:
+- How to report vulnerabilities
+- Security review findings
+- Build and secrets management guidance
+
 ## Download
 
 - Website: https://nftflicks.com/help.html#downloads
