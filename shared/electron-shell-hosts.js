@@ -1,6 +1,14 @@
 "use strict";
 
-/** Shared in-window navigation allowlist for NFT Flicks Electron shells. */
+/**
+ * Shared in-window navigation allowlist for NFT Flicks Electron shells.
+ *
+ * Security model:
+ * - Only HTTPS traffic is allowed to remote hosts.
+ * - HTTP is permitted only for localhost:8095 (local dev server).
+ * - External navigation (shell.openExternal) is restricted to allowed hosts.
+ * - This allowlist should be kept minimal and reviewed on changes.
+ */
 const ALLOWED_HOSTS = new Set([
   "127.0.0.1",
   "localhost",

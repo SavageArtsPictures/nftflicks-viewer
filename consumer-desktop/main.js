@@ -4,6 +4,8 @@ const { app, BrowserWindow, Menu, shell, ipcMain, net } = require("electron");
 const path = require("path");
 const shellHosts = require("../shared/electron-shell-hosts");
 
+// Local dev server (cleartext HTTP is intentional for localhost only).
+// Security: restricted to 127.0.0.1:8095 in shellHosts.isAllowedNavigation().
 const LOCAL_ORIGIN = "http://127.0.0.1:8095";
 const REMOTE_ORIGIN = "https://nftflicks.com";
 const SITE_HOST = "nftflicks.com";

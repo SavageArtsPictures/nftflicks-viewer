@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Configuration
+    - Cleartext (HTTP) traffic is blocked globally.
+    - System CA certificates are trusted for all HTTPS connections.
+    - Certificate pinning is NOT enabled by default because:
+      1. WebView apps load third-party origins (YouTube, Stripe, WAX RPCs) with varying certs.
+      2. Pin rotation requires app updates, risking lockout on cert renewal.
+      3. System CA trust + HTTPS-only provides reasonable MITM protection.
+    - If you need pinning for nftflicks.com only, uncomment the domain-config below
+      and update pins when the server certificate changes.
+-->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+
+    <!--
+    Optional: Certificate pinning for nftflicks.com (uncomment to enable).
+    Update pin-set before server cert renewal. Backup pin = next cert's SPKI hash.
+
+    <domain-config>
+        <domain includeSubdomains="true">nftflicks.com</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">REPLACE_WITH_PRIMARY_SPKI_HASH</pin>
+            <pin digest="SHA-256">REPLACE_WITH_BACKUP_SPKI_HASH</pin>
+        </pin-set>
+    </domain-config>
+    -->
 </network-security-config>

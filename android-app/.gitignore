@@ -1,10 +1,32 @@
+# Gradle
 /.gradle/
 /build/
-/local.properties
-/keystore.properties
+/app/build/
+
+# Local configuration (NEVER commit these)
+local.properties
+keystore.properties
+
+# Signing keys (NEVER commit these)
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# IDE
 .idea/
 *.iml
 captures/
+.externalNativeBuild/
+.cxx/
+
+# OS artifacts
 .DS_Store
+Thumbs.db
+
+# Generated files
+/app/release/
+*.apk
+*.aab
